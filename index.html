@@ -19,10 +19,15 @@
             </div>
         </div>
         <ul class="nav-links">
+            <li><a href="#login-section">Acceso Alumno</a></li>
+            <li><a href="#cursos-section">Cursos y Docentes</a></li>
             <li><a href="#patrones">Patrones de Diseño</a></li>
             <li><a href="#equipo">Integrantes</a></li>
         </ul>
-        <button class="btn-portal" onclick="abrirModalJava()">Ver Código Java</button>
+        <div class="nav-actions">
+            <span id="navUsuario" class="user-pill">Sin sesión activa</span>
+            <button class="btn-portal" onclick="abrirModalJava()">Ver Código Java</button>
+        </div>
     </nav>
 
     <header class="hero">
@@ -30,23 +35,82 @@
             <div class="hero-content">
                 <span class="badge">Curso: Diseño de Patrones - 100000SI49</span>
                 <h1>Matrícula Fácil UTP</h1>
-                <p>Gestiona tu inscripción académica, simula el cálculo de tarifas, procesa pagos externos y recibe alertas de cupos en tiempo real.</p>
-                <a href="#patrones" class="btn-hero">Probar Patrones en Vivo</a>
+                <p>Inicia sesión con tu código de estudiante, elige tus cursos y docentes del ciclo, calcula tu tarifa y procesa tu matrícula en tiempo real.</p>
+                <a href="#login-section" class="btn-hero">Iniciar Matrícula</a>
             </div>
         </div>
     </header>
 
+    <!-- SECCIÓN 1: INICIO DE SESIÓN CON CÓDIGO UTP -->
+    <section id="login-section" class="container">
+        <div class="login-wrapper">
+            <div class="login-box">
+                <span class="tag-patron">Portal del Estudiante UTP</span>
+                <h2>Iniciar Sesión</h2>
+                <p class="card-desc">Ingresa tu código universitario del grupo para habilitar tu ficha de matrícula.</p>
+                
+                <div class="form-group">
+                    <label for="codigoInput">Código de Estudiante:</label>
+                    <input type="text" id="codigoInput" placeholder="Ej: u23215970">
+                </div>
+
+                <div class="codigos-rapidos">
+                    <small>Accesos rápidos del equipo:</small>
+                    <div class="chips">
+                        <button type="button" onclick="autocompletarCodigo('u23215970')">u23215970</button>
+                        <button type="button" onclick="autocompletarCodigo('u23259701')">u23259701</button>
+                        <button type="button" onclick="autocompletarCodigo('U24203465')">U24203465</button>
+                        <button type="button" onclick="autocompletarCodigo('U24223768')">U24223768</button>
+                    </div>
+                </div>
+
+                <div class="login-buttons">
+                    <button class="btn-card" onclick="iniciarSesion()">Ingresar al Sistema</button>
+                    <button id="btnCerrarSesion" class="btn-secondary" onclick="cerrarSesion()" style="display:none;">Cerrar Sesión</button>
+                </div>
+                <div id="mensajeLogin" class="login-status">Estado: Esperando código de estudiante...</div>
+            </div>
+
+            <div class="student-profile-box" id="perfilEstudiante">
+                <h3>Ficha Académica</h3>
+                <p><strong>Alumno:</strong> <span id="perfilNombre">No identificado</span></p>
+                <p><strong>Código:</strong> <span id="perfilCodigo">---</span></p>
+                <p><strong>Carrera:</strong> Ingeniería de Sistemas e Informática</p>
+                <p><strong>Modalidad asignada:</strong> <span id="perfilModalidad">---</span></p>
+                <p><strong>Cursos seleccionados:</strong> <span id="perfilCursosCount">0</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: ELECCIÓN DE CURSOS Y DOCENTES -->
+    <section id="cursos-section" class="courses-section">
+        <div class="container">
+            <h2 class="section-title">Elección de Cursos y Docentes</h2>
+            <p class="section-subtitle">Selecciona las asignaturas que llevarás este ciclo (cada crédito equivale a S/. 100.00 de base)</p>
+
+            <div id="bloqueoCursos" class="alert-lock">
+                Debes iniciar sesión con tu código de estudiante arriba para seleccionar cursos y docentes.
+            </div>
+
+            <div id="listaCursos" class="courses-grid">
+                <!-- Se llena dinámicamente desde JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: EJECUCIÓN DE LOS 3 PATRONES DE DISEÑO -->
     <main id="patrones" class="container">
-        <h2 class="section-title">¿Qué deseas hacer hoy?</h2>
-        <p class="section-subtitle">Interactúa con los tres patrones de diseño aplicados al sistema de matrícula</p>
+        <h2 class="section-title">Motor de Matrícula - Patrones de Diseño</h2>
+        <p class="section-subtitle">Los cursos y datos de tu sesión se procesan directamente usando Factory, Adapter y Observer</p>
 
         <div class="cards-grid">
             
+            <!-- TARJETA 1: FACTORY -->
             <div class="card">
                 <div class="card-number">1</div>
                 <span class="tag-patron">Patrón Creacional: Factory</span>
                 <h3>Calcular Matrícula</h3>
-                <p class="card-desc">Instancia dinámicamente el tipo de matrícula mediante <code>FabricaMatricula</code> sin acoplar al cliente.</p>
+                <p class="card-desc">Instancia dinámicamente el tipo de matrícula mediante <code>FabricaMatricula</code> según tus cursos elegidos.</p>
                 
                 <div class="form-group">
                     <label for="tipoMatricula">Modalidad de Alumno:</label>
@@ -58,14 +122,15 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="montoBase">Monto Base del Ciclo en Soles:</label>
-                    <input type="number" id="montoBase" value="1000" min="100" step="50">
+                    <label for="montoBase">Monto Base Calculado por Cursos (S/.):</label>
+                    <input type="number" id="montoBase" value="1000" min="0" step="100">
                 </div>
 
                 <button class="btn-card" onclick="ejecutarFactory()">Crear y Calcular</button>
-                <div id="resFactory" class="console-box">Esperando selección...</div>
+                <div id="resFactory" class="console-box">Esperando cálculo...</div>
             </div>
 
+            <!-- TARJETA 2: ADAPTER -->
             <div class="card">
                 <div class="card-number">2</div>
                 <span class="tag-patron">Patrón Estructural: Adapter</span>
@@ -81,14 +146,15 @@
                 <div id="resAdapter" class="console-box">Esperando orden de pago...</div>
             </div>
 
+            <!-- TARJETA 3: OBSERVER -->
             <div class="card">
                 <div class="card-number">3</div>
                 <span class="tag-patron">Patrón Comportamiento: Observer</span>
                 <h3>Alertas de Cupos</h3>
-                <p class="card-desc">Notifica automáticamente a alumnos y coordinadores cuando <code>Curso</code> ejecuta <code>liberarCupo()</code>.</p>
+                <p class="card-desc">Notifica automáticamente al alumno logueado, compañeros y coordinador cuando <code>Curso</code> ejecuta <code>liberarCupo()</code>.</p>
                 
                 <div class="suscriptores-box">
-                    <label><input type="checkbox" id="obsTino" checked> AlumnoObservador: Tino</label>
+                    <label><input type="checkbox" id="obsActivo" checked> <span id="lblObsActivo">Alumno en sesión (Esperando login)</span></label>
                     <label><input type="checkbox" id="obsMaria" checked> AlumnoObservador: Maria</label>
                     <label><input type="checkbox" id="obsCoord" checked> CoordinadorObservador</label>
                 </div>
@@ -134,55 +200,3 @@
             <h3>Implementación Oficial en Java</h3>
             <div class="tabs">
                 <button class="tab-btn active" onclick="mostrarTab('javaFactory', this)">Creacional - Factory</button>
-                <button class="tab-btn" onclick="mostrarTab('javaAdapter', this)">Estructural - Adapter</button>
-                <button class="tab-btn" onclick="mostrarTab('javaObserver', this)">Comportamiento - Observer</button>
-            </div>
-            <pre id="javaFactory" class="code-viewer">package creacional;
-
-public class FabricaMatricula {
-    public static Matricula crear(String tipo) {
-        switch (tipo.toLowerCase()) {
-            case "regular": return new MatriculaRegular();
-            case "beca": return new MatriculaBeca();
-            case "intercambio": return new MatriculaIntercambio();
-            default: throw new IllegalArgumentException("Tipo no soportado: " + tipo);
-        }
-    }
-}</pre>
-            <pre id="javaAdapter" class="code-viewer" style="display:none;">package estructural;
-
-public class AdaptadorBanco implements ServicioPago {
-    private BancoExterno banco;
-
-    public AdaptadorBanco(BancoExterno banco) {
-        this.banco = banco;
-    }
-
-    @Override
-    public void procesarPago(double monto) {
-        banco.cobrar(monto);
-    }
-}</pre>
-            <pre id="javaObserver" class="code-viewer" style="display:none;">package comportamiento;
-
-public class Curso {
-    private List&lt;Observador&gt; observadores = new ArrayList&lt;&gt;();
-    private String nombre;
-    private int cupos;
-
-    public void liberarCupo() {
-        cupos++;
-        String msg = "Se liberó un cupo en " + nombre + ". Cupos ahora: " + cupos;
-        for (Observador o : observadores) o.actualizar(msg);
-    }
-}</pre>
-        </div>
-    </div>
-
-    <footer class="footer">
-        <p>Universidad Tecnológica del Perú - Ingeniería de Sistemas e Informática - Proyecto Final 2026-2</p>
-    </footer>
-
-    <script src="js/patrones.js"></script>
-</body>
-</html>
