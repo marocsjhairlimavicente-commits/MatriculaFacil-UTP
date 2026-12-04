@@ -200,3 +200,61 @@
             <h3>Implementación Oficial en Java</h3>
             <div class="tabs">
                 <button class="tab-btn active" onclick="mostrarTab('javaFactory', this)">Creacional - Factory</button>
+    <div id="modalJava" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModalJava()">&times;</span>
+            <h3>Implementación Oficial en Java</h3>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="mostrarTab('javaFactory', this)">Creacional - Factory</button>
+                <button class="tab-btn" onclick="mostrarTab('javaAdapter', this)">Estructural - Adapter</button>
+                <button class="tab-btn" onclick="mostrarTab('javaObserver', this)">Comportamiento - Observer</button>
+            </div>
+            <pre id="javaFactory" class="code-viewer">package creacional;
+
+public class FabricaMatricula {
+    public static Matricula crear(String tipo) {
+        switch (tipo.toLowerCase()) {
+            case "regular": return new MatriculaRegular();
+            case "beca": return new MatriculaBeca();
+            case "intercambio": return new MatriculaIntercambio();
+            default: throw new IllegalArgumentException("Tipo no soportado: " + tipo);
+        }
+    }
+}</pre>
+            <pre id="javaAdapter" class="code-viewer" style="display:none;">package estructural;
+
+public class AdaptadorBanco implements ServicioPago {
+    private BancoExterno banco;
+
+    public AdaptadorBanco(BancoExterno banco) {
+        this.banco = banco;
+    }
+
+    @Override
+    public void procesarPago(double monto) {
+        banco.cobrar(monto);
+    }
+}</pre>
+            <pre id="javaObserver" class="code-viewer" style="display:none;">package comportamiento;
+
+public class Curso {
+    private List&lt;Observador&gt; observadores = new ArrayList&lt;&gt;();
+    private String nombre;
+    private int cupos;
+
+    public void liberarCupo() {
+        cupos++;
+        String msg = "Se liberó un cupo en " + nombre + ". Cupos ahora: " + cupos;
+        for (Observador o : observadores) o.actualizar(msg);
+    }
+}</pre>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Universidad Tecnológica del Perú - Ingeniería de Sistemas e Informática - Proyecto Final 2026-2</p>
+    </footer>
+
+    <script src="js/patrones.js"></script>
+</body>
+</html>
