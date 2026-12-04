@@ -20,9 +20,9 @@
         </div>
         <ul class="nav-links">
             <li><a href="#login-section">Acceso Alumno</a></li>
-            <li><a href="#cursos-section">Cursos y Docentes</a></li>
-            <li><a href="#patrones">Patrones de Diseño</a></li>
-            <li><a href="#equipo">Integrantes</a></li>
+            <li><a href="#cursos-section">Cursos y Horarios</a></li>
+            <li><a href="#resumen-tabla">Boleta de Matrícula</a></li>
+            <li><a href="#patrones">Patrones</a></li>
         </ul>
         <div class="nav-actions">
             <span id="navUsuario" class="user-pill">Sin sesión activa</span>
@@ -35,19 +35,19 @@
             <div class="hero-content">
                 <span class="badge">Curso: Diseño de Patrones - 100000SI49</span>
                 <h1>Matrícula Fácil UTP</h1>
-                <p>Inicia sesión con tu código de estudiante, elige tus cursos y docentes del ciclo, calcula tu tarifa y procesa tu matrícula en tiempo real.</p>
+                <p>Inicia sesión con tu código universitario, arma tu horario entre 20 asignaturas de Ingeniería de Sistemas, revisa tu tabla de costos y procesa tu matrícula.</p>
                 <a href="#login-section" class="btn-hero">Iniciar Matrícula</a>
             </div>
         </div>
     </header>
 
-    <!-- SECCIÓN 1: INICIO DE SESIÓN CON CÓDIGO UTP -->
+    <!-- SECCIÓN 1: INICIO DE SESIÓN -->
     <section id="login-section" class="container">
         <div class="login-wrapper">
             <div class="login-box">
                 <span class="tag-patron">Portal del Estudiante UTP</span>
                 <h2>Iniciar Sesión</h2>
-                <p class="card-desc">Ingresa tu código universitario del grupo para habilitar tu ficha de matrícula.</p>
+                <p class="card-desc">Ingresa tu código del equipo para habilitar tu ficha de matrícula.</p>
                 
                 <div class="form-group">
                     <label for="codigoInput">Código de Estudiante:</label>
@@ -82,39 +82,73 @@
         </div>
     </section>
 
-    <!-- SECCIÓN 2: ELECCIÓN DE CURSOS Y DOCENTES -->
+    <!-- SECCIÓN 2: ELECCIÓN DE CURSOS Y HORARIOS -->
     <section id="cursos-section" class="courses-section">
         <div class="container">
-            <h2 class="section-title">Elección de Cursos y Docentes</h2>
-            <p class="section-subtitle">Selecciona las asignaturas que llevarás este ciclo (cada crédito equivale a S/. 100.00 de base)</p>
+            <h2 class="section-title">Catálogo de Cursos, Docentes y Horarios</h2>
+            <p class="section-subtitle">Selecciona tus asignaturas del ciclo 2026-2 (cada crédito equivale a S/. 100.00 de tarifa base)</p>
 
             <div id="bloqueoCursos" class="alert-lock">
-                Debes iniciar sesión con tu código de estudiante arriba para seleccionar cursos y docentes.
+                Debes iniciar sesión con tu código de estudiante arriba para seleccionar cursos y armar tu horario.
             </div>
 
-            <div id="listaCursos" class="courses-grid">
-                <!-- Se llena dinámicamente desde JS -->
-            </div>
+            <div id="listaCursos" class="courses-grid"></div>
         </div>
     </section>
 
-    <!-- SECCIÓN 3: EJECUCIÓN DE LOS 3 PATRONES DE DISEÑO -->
+    <!-- SECCIÓN 3: TABLA DE RESUMEN DE MATRÍCULA Y HORARIOS -->
+    <section id="resumen-tabla" class="container">
+        <h2 class="section-title">Resumen de Matrícula y Horario Seleccionado</h2>
+        <p class="section-subtitle">Detalle actualizado en tiempo real de tus cursos, horarios, créditos y tarifas</p>
+
+        <div class="table-responsive">
+            <table class="matricula-table">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Asignatura</th>
+                        <th>Docente</th>
+                        <th>Horario</th>
+                        <th>Créditos</th>
+                        <th>Precio Base</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaMatriculaBody">
+                    <tr>
+                        <td colspan="7" class="empty-row">Aún no has seleccionado ningún curso.</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4" class="text-right"><strong>TOTALES DEL CICLO:</strong></td>
+                        <td><strong id="tablaTotalCreditos">0</strong></td>
+                        <td colspan="2"><strong id="tablaTotalBase">S/. 0.00</strong></td>
+                    </tr>
+                    <tr class="row-descuento">
+                        <td colspan="5" class="text-right"><strong>TOTAL FINAL A PAGAR SEGÚN MODALIDAD:</strong></td>
+                        <td colspan="2"><strong id="tablaTotalFinal" class="precio-final">S/. 0.00</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: PATRONES DE DISEÑO -->
     <main id="patrones" class="container">
         <h2 class="section-title">Motor de Matrícula - Patrones de Diseño</h2>
-        <p class="section-subtitle">Los cursos y datos de tu sesión se procesan directamente usando Factory, Adapter y Observer</p>
+        <p class="section-subtitle">Ejecución directa de Factory, Adapter y Observer con los datos de tu tabla</p>
 
         <div class="cards-grid">
-            
-            <!-- TARJETA 1: FACTORY -->
             <div class="card">
                 <div class="card-number">1</div>
                 <span class="tag-patron">Patrón Creacional: Factory</span>
                 <h3>Calcular Matrícula</h3>
-                <p class="card-desc">Instancia dinámicamente el tipo de matrícula mediante <code>FabricaMatricula</code> según tus cursos elegidos.</p>
+                <p class="card-desc">Instancia dinámicamente el tipo de matrícula mediante <code>FabricaMatricula</code> según tu modalidad y cursos.</p>
                 
                 <div class="form-group">
                     <label for="tipoMatricula">Modalidad de Alumno:</label>
-                    <select id="tipoMatricula">
+                    <select id="tipoMatricula" onchange="ejecutarFactory()">
                         <option value="regular">Regular - Tarifa Completa</option>
                         <option value="beca">Beca - 50% Descuento</option>
                         <option value="intercambio">Intercambio - Exonerado</option>
@@ -122,15 +156,14 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="montoBase">Monto Base Calculado por Cursos (S/.):</label>
-                    <input type="number" id="montoBase" value="1000" min="0" step="100">
+                    <label for="montoBase">Monto Base por Cursos (S/.):</label>
+                    <input type="number" id="montoBase" value="0" min="0" step="100" readonly>
                 </div>
 
-                <button class="btn-card" onclick="ejecutarFactory()">Crear y Calcular</button>
-                <div id="resFactory" class="console-box">Esperando cálculo...</div>
+                <button class="btn-card" onclick="ejecutarFactory()">Recalcular con Factory</button>
+                <div id="resFactory" class="console-box">Selecciona cursos para calcular...</div>
             </div>
 
-            <!-- TARJETA 2: ADAPTER -->
             <div class="card">
                 <div class="card-number">2</div>
                 <span class="tag-patron">Patrón Estructural: Adapter</span>
@@ -139,14 +172,13 @@
                 
                 <div class="info-pago">
                     <span>Monto listo para cobrar:</span>
-                    <strong id="montoTransferir">S/. 1000.00</strong>
+                    <strong id="montoTransferir">S/. 0.00</strong>
                 </div>
 
                 <button class="btn-card" onclick="ejecutarAdapter()">Pagar vía AdaptadorBanco</button>
                 <div id="resAdapter" class="console-box">Esperando orden de pago...</div>
             </div>
 
-            <!-- TARJETA 3: OBSERVER -->
             <div class="card">
                 <div class="card-number">3</div>
                 <span class="tag-patron">Patrón Comportamiento: Observer</span>
@@ -162,10 +194,11 @@
                 <button class="btn-card" onclick="ejecutarObserver()">Liberar Cupo en Curso</button>
                 <div id="resObserver" class="console-box">Curso: Diseño de Patrones - Cupos: 0</div>
             </div>
-
         </div>
     </main>
 
+    <section id="equipo" class="team-section">
+        <div class="container">
     <section id="equipo" class="team-section">
         <div class="container">
             <h2 class="section-title">Equipo de Desarrollo - UTP Ciclo 2026-2</h2>
@@ -194,12 +227,6 @@
         </div>
     </section>
 
-    <div id="modalJava" class="modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="cerrarModalJava()">&times;</span>
-            <h3>Implementación Oficial en Java</h3>
-            <div class="tabs">
-                <button class="tab-btn active" onclick="mostrarTab('javaFactory', this)">Creacional - Factory</button>
     <div id="modalJava" class="modal">
         <div class="modal-content">
             <span class="close-modal" onclick="cerrarModalJava()">&times;</span>
